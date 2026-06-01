@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuevo Registro</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div class="card">
+
+<h2>➕ Nuevo Registro</h2>
+
+<form action="insertar.php" method="POST">
+
+<input
+type="text"
+name="nombre"
+placeholder="Nombre del club"
+required>
+
+<select name="categoria" required>
+
+<option value="">Selecciona</option>
+
+<option>Tecnología</option>
+<option>Arte</option>
+<option>Deportes</option>
+<option>Cultura</option>
+<option>Académico</option>
+
+</select>
+
+<input
+type="text"
+name="responsable"
+placeholder="Responsable"
+required>
+
+<textarea
+name="observaciones"
+placeholder="Observaciones"></textarea>
+
+<button type="submit">
+
+Guardar Registro
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

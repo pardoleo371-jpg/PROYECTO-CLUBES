@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Consulta</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div class="tabla-card">
+
+<h2>📋 Registros</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Nombre</th>
+<th>Categoría</th>
+<th>Responsable</th>
+<th>Observaciones</th>
+<th>Fecha</th>
+
+</tr>
+
+</thead>
+
+<tbody id="datos">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+fetch("consultar.php")
+
+.then(r => r.json())
+
+.then(data => {
+
+let html = "";
+
+data.forEach(club => {
+
+html += `
+<tr>
+
+<td>${club.id}</td>
+
+<td>${club.nombre}</td>
+
+<td>${club.categoria}</td>
+
+<td>${club.responsable}</td>
+
+<td>${club.observaciones}</td>
+
+<td>${club.fecha_registro}</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("datos").innerHTML = html;
+
+});
+
+</script>
+
+</body>
+</html>
